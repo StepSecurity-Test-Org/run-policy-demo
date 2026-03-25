@@ -3,6 +3,9 @@ name: Test Fail with Composite Action
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   use-composite-action:
     runs-on: ubuntu-latest
@@ -11,11 +14,11 @@ jobs:
 
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@v2
+        uses: step-security/harden-runner@fa2e9d605c4eeb9fcad4c99c224cee0c6c7f3594 # v2.16.0
         with:
           egress-policy: audit
           
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
       # This action is a composite action that uses tj-actions/setup-bin which is not in allowed list
       - name: Run auto-doc
-        uses: tj-actions/auto-doc@v3
+        uses: tj-actions/auto-doc@b10ceedffd794ec29a8fa8700529f40c1b64a951 # v3.6.0

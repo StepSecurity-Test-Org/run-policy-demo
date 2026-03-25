@@ -13,10 +13,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@fa2e9d605c4eeb9fcad4c99c224cee0c6c7f3594 # v2.16.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
       # This is using a compromised action
       - name: Run a one-line script
-        uses: step-security/dummy-compromised-action@main
+        uses: step-security/dummy-compromised-action@8fdcba682421daeac6e36d10824d7f377cbef449 # main
 
       
